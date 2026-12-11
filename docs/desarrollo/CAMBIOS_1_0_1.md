@@ -39,8 +39,8 @@ El origen es un dibujo vectorial reproducible con `tool/generate_app_icons.py` (
 
 | Vista | Normal | Texto al 200 % |
 | --- | --- | --- |
-| Búsqueda por barrio | [Captura](evidence/v1.0.1/leon-normal.png) | [Captura](evidence/v1.0.1/leon-200.png) |
-| Inicio del listado | [Captura](evidence/v1.0.1/mis-citas-normal.png) | [Captura](evidence/v1.0.1/mis-citas-200.png) |
-| Sección de canceladas | [Captura](evidence/v1.0.1/canceladas-normal.png) | [Captura](evidence/v1.0.1/canceladas-200.png) |
+| Búsqueda por barrio | [Captura](../evidence/v1.0.1/leon-normal.png) | [Captura](../evidence/v1.0.1/leon-200.png) |
+| Inicio del listado | [Captura](../evidence/v1.0.1/mis-citas-normal.png) | [Captura](../evidence/v1.0.1/mis-citas-200.png) |
+| Sección de canceladas | [Captura](../evidence/v1.0.1/canceladas-normal.png) | [Captura](../evidence/v1.0.1/canceladas-200.png) |
 
-Las capturas son renderizados de Flutter, no del OPPO. La [guía del OPPO A98 5G](PRUEBAS_OPPO_A98.md) explica instalación, tamaño de fuente, comprobación exacta del 200 %, activación y desactivación de TalkBack, gestos y recorrido. El 2026-11-20 Santiago confirmó que había probado la nueva versión, incluido texto al 200 % y TalkBack con audio, con resultado correcto; [registro de su confirmación y límites](PRUEBAS_OPPO_A98.md#resultado-comunicado-por-santiago). Se actualizaron sus tareas S05, S07 y S08. La validación final del coordinador y de los demás responsables sigue pendiente.
+Las capturas son renderizados de Flutter, no del OPPO. La [guía del OPPO A98 5G](../pruebas/PRUEBAS_OPPO_A98.md) explica instalación, tamaño de fuente, comprobación exacta del 200 %, activación y desactivación de TalkBack, gestos y recorrido. El 2026-11-20 Santiago confirmó que había probado la nueva versión, incluido texto al 200 % y TalkBack con audio, con resultado correcto; [registro de su confirmación y límites](../pruebas/PRUEBAS_OPPO_A98.md#resultado-comunicado-por-santiago). Se actualizaron sus tareas S05, S07 y S08. La validación final del coordinador y de los demás responsables sigue pendiente.

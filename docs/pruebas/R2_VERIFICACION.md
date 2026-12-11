@@ -18,11 +18,11 @@ La disponibilidad se comprueba otra vez al confirmar. Si la franja se ha ocupado
 
 | Archivo | Función |
 | --- | --- |
-| [booking_screen.dart](../lib/screens/booking_screen.dart) | Selección, formulario, resumen y confirmación. |
-| [appointment_repository.dart](../lib/data/appointment_repository.dart) | Modelo y repositorio de demostración en memoria. |
-| [my_appointments_screen.dart](../lib/screens/my_appointments_screen.dart) | Consulta desde la confirmación con la misma instancia del repositorio. |
-| [booking_pending_screen.dart](../lib/screens/booking_pending_screen.dart) | Adapta el punto de entrada original de R1 al recorrido de reserva. |
-| [booking_test.dart](../test/booking_test.dart) y [widget_test.dart](../test/widget_test.dart) | Pruebas reproducibles del flujo y de su conexión con R1. |
+| [booking_screen.dart](../../lib/screens/booking_screen.dart) | Selección, formulario, resumen y confirmación. |
+| [appointment_repository.dart](../../lib/data/appointment_repository.dart) | Modelo y repositorio de demostración en memoria. |
+| [my_appointments_screen.dart](../../lib/screens/my_appointments_screen.dart) | Consulta desde la confirmación con la misma instancia del repositorio. |
+| [booking_pending_screen.dart](../../lib/screens/booking_pending_screen.dart) | Adapta el punto de entrada original de R1 al recorrido de reserva. |
+| [booking_test.dart](../../test/booking_test.dart) y [widget_test.dart](../../test/widget_test.dart) | Pruebas reproducibles del flujo y de su conexión con R1. |
 
 El repositorio conserva las citas al navegar y mientras dura el proceso de la app. Al reiniciar se reinician los datos de demostración. La capacidad del prototipo y la validación de teléfono se decidieron para R2. Hugo aún no ha publicado el contrato de citas para R2–R3. El repositorio en memoria ofrece un punto de conexión provisional para coordinar la entrada «Mis citas» de inicio y la futura gestión con Adrián.
 
@@ -50,10 +50,10 @@ Renderizadas con Flutter a 390 × 844 píxeles lógicos, con Roboto y Material I
 
 | Vista | Texto normal | Texto al 200 % |
 | --- | --- | --- |
-| Horarios | [Normal](evidence/r2/horarios-normal.png) | [Ampliado](evidence/r2/horarios-200.png) |
-| Error de contacto | [Normal](evidence/r2/error-normal.png) | [Ampliado](evidence/r2/error-200.png) |
-| Revisión | [Normal](evidence/r2/revision-normal.png) | [Ampliado](evidence/r2/revision-200.png) |
-| Confirmación | [Normal](evidence/r2/confirmacion-normal.png) | [Ampliado](evidence/r2/confirmacion-200.png) |
-| Consulta | [Normal](evidence/r2/consulta-normal.png) | [Ampliado](evidence/r2/consulta-200.png) |
+| Horarios | [Normal](../evidence/r2/horarios-normal.png) | [Ampliado](../evidence/r2/horarios-200.png) |
+| Error de contacto | [Normal](../evidence/r2/error-normal.png) | [Ampliado](../evidence/r2/error-200.png) |
+| Revisión | [Normal](../evidence/r2/revision-normal.png) | [Ampliado](../evidence/r2/revision-200.png) |
+| Confirmación | [Normal](../evidence/r2/confirmacion-normal.png) | [Ampliado](../evidence/r2/confirmacion-200.png) |
+| Consulta | [Normal](../evidence/r2/consulta-normal.png) | [Ampliado](../evidence/r2/consulta-200.png) |
 
 El cierre de las casillas de `TASKS.md` requiere la validación del responsable. La coordinación con Hugo y Adrián sigue pendiente para el contrato definitivo y las operaciones de R3.

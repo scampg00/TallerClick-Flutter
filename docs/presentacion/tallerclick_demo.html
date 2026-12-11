@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>TallerClick</title>
+  <style>
+    :root{font:100%/1.5 "Segoe UI",Roboto,Arial,sans-serif;color:#123A4A;background:#F1F6F7;--primary:#123A4A;--secondary:#415B67;--surface:#F1F6F7;--white:#FFFFFF}
+    *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit;color:inherit}button,input,select{min-height:48px}button{cursor:pointer;overflow-wrap:anywhere}button:disabled{cursor:default;color:var(--secondary);background:var(--surface);border:1px dashed var(--secondary)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--primary);outline-offset:4px}h1:focus{outline:none}
+    .app{max-width:760px;min-height:100vh;margin:auto;background:var(--white)}.bar{display:flex;align-items:center;gap:16px;min-height:64px;padding:8px 16px}.brand{font-size:1.375rem;font-weight:400}.back{display:grid;place-items:center;flex:none;width:48px;padding:0;border:0;background:var(--white);border-radius:50%}.back svg{width:24px;height:24px}.bar.home .brand{margin-left:8px}main{padding:16px 24px 36px}h1{font-size:1.625rem;line-height:1.3;margin:0 0 20px;font-weight:700;overflow-wrap:anywhere}h2{font-size:1.375rem;line-height:1.35;margin:24px 0 12px;font-weight:600}h3{font-size:1.25rem;line-height:1.35;margin:0 0 8px;font-weight:500}p{margin:0 0 16px;overflow-wrap:anywhere}.compact p{margin:0}.space{margin-top:24px}.actions{display:grid;gap:12px;margin-top:20px}button.primary,button.secondary{display:block;width:100%;padding:12px 20px;border:1px solid var(--primary);border-radius:28px;line-height:1.5;font-weight:500;background:var(--white);color:var(--primary)}button.primary{border-radius:12px;background:var(--primary);color:var(--white);min-height:52px}button.primary:disabled{color:var(--secondary);background:var(--surface);border:1px dashed var(--secondary)}.card{padding:16px;background:var(--surface);border-radius:12px;margin-top:16px}.card.cancelled{background:var(--white);border:2px solid var(--primary)}.card p{margin-bottom:4px}.card .actions{margin-top:12px}.card h3{display:flex;align-items:flex-start;gap:8px}.icon{width:24px;height:24px;flex:none;vertical-align:middle}.field{margin:20px 0}.field label,.field-label{display:block;margin-bottom:8px}select,input[type=text],input[type=tel]{display:block;width:100%;min-width:0;background:var(--white);padding:12px;border:1px solid var(--secondary);border-radius:4px}select{white-space:normal;text-overflow:ellipsis}fieldset{margin:20px 0;padding:0;border:0;min-width:0}legend{padding:0;margin-bottom:12px}.choice{display:flex;align-items:center;gap:16px;min-height:56px;padding:12px 16px;margin:4px 0;border:2px solid transparent;border-radius:8px;cursor:pointer}.choice.selected{border-color:var(--primary);background:var(--surface)}.choice input{margin:0;min-height:24px;width:24px;height:24px;flex:none;accent-color:var(--primary)}.choice span{min-width:0;overflow-wrap:anywhere}.choice strong{display:block;font-weight:500}.choice small{display:block;font-size:.95rem;color:var(--secondary)}.unavailable{cursor:default;color:var(--secondary)}.help{display:block;color:var(--secondary);font-size:.875rem;margin:6px 0 0}.error{display:block;font-size:.95rem;font-weight:600;margin:8px 0 0}[aria-invalid=true]{border:2px solid var(--primary)!important}.notice{border-left:4px solid var(--primary);background:var(--surface);padding:12px 16px;margin-bottom:20px}.summary{margin:0;overflow-wrap:anywhere}.summary div{display:flex;flex-wrap:wrap;column-gap:.35em}.summary dt,.summary dd{margin:0}.summary dt::after{content:":"}.summary dd{min-width:0}.selected-text{margin-top:16px}.footer{padding:20px 24px;border-top:1px solid var(--secondary);color:var(--secondary);font-size:.875rem}.footer p{margin:0}.skip{position:absolute;left:8px;top:-200px;z-index:5;padding:12px;background:var(--white);color:var(--primary)}.skip:focus{top:8px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}[hidden]{display:none!important}
+    @media(min-width:800px){.app{margin:24px auto;min-height:calc(100vh - 48px);border-radius:16px;overflow:hidden}.bar{padding:12px 24px}main{padding:24px 32px 48px}.footer{padding:20px 32px}}
+    @media(prefers-reduced-motion:no-preference){button{transition:background-color .12s}}
+    @media(forced-colors:active){.choice.selected{border-color:Highlight}button:disabled{color:GrayText}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Saltar al contenido</a>
+  <div class="app">
+    <header id="bar" class="bar"></header>
+    <main id="content"></main>
+    <footer class="footer"><p>Demostración HTML de TallerClick · Talleres ficticios de León.<br>Las citas se guardan mientras esta página está abierta. Recargar inicia una demostración vacía.</p></footer>
+  </div>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript>Activa JavaScript en el navegador para buscar talleres y gestionar las citas de demostración.</noscript>
+  <script>
+  'use strict';
+  // Réplica autónoma de lib/ (versión 1.0.1). Sin red, paquetes ni almacenamiento persistente.
+  // Las citas son instantáneas inmutables: las operaciones con una instantánea antigua se rechazan.
+  const notice = 'Prototipo para León. Los barrios son reales; los talleres y las direcciones son ficticios.';
+  const services = [
+    {id:'oil-change',name:'Cambio de aceite',description:'Sustituimos el aceite del motor y comprobamos su nivel.'},
+    {id:'tyre-check',name:'Revisión de neumáticos',description:'Comprobamos la presión y el desgaste de las ruedas.'},
+    {id:'brake-check',name:'Revisión de frenos',description:'Revisamos las pastillas y los discos que ayudan a frenar el coche.'},
+    {id:'battery-check',name:'Revisión de batería',description:'Comprobamos si la batería tiene carga suficiente para arrancar.'},
+    {id:'basic-check',name:'Revisión básica',description:'Comprobamos los niveles de líquidos, las luces y los neumáticos.'}
+  ];
+  const workshops = [
+    {id:'workshop-centre-01',name:'Taller Demo Chantría',zone:'La Chantría',address:'Calle de Ejemplo, 10 · León',services:['oil-change','tyre-check','basic-check']},
+    {id:'workshop-centre-02',name:'Taller Demo Plaza',zone:'La Chantría',address:'Plaza de Muestra, 4 · León',services:['brake-check','battery-check']},
+    {id:'workshop-north-01',name:'Taller Demo Eras',zone:'Eras de Renueva',address:'Avenida de Prueba, 22 · León',services:['oil-change','brake-check','battery-check']},
+    {id:'workshop-south-01',name:'Taller Demo Palomera',zone:'La Palomera',address:'Calle del Prototipo, 8 · León',services:['tyre-check','basic-check']}
+  ];
+  const zones = ['La Chantría','Eras de Renueva','La Palomera','El Ejido'];
+  const appointments = [];
+  const pages = [{type:'home'}];
+  const content = document.getElementById('content');
+  const page = () => pages[pages.length-1];
+  const workshopById = id => workshops.find(w => w.id === id);
+  const serviceById = id => services.find(s => s.id === id);
+  const find = ref => appointments.find(a => a.reference === ref);
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dateKey = date => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+  const parseDay = key => { const [y,m,d] = key.split('-').map(Number); return new Date(y,m-1,d); };
+  function bookingDays(){ const now=new Date(); return Array.from({length:7},(_,i)=>dateKey(new Date(now.getFullYear(),now.getMonth(),now.getDate()+i+1))); }
+  const slotFor = (day,hour) => `${day}T${String(hour).padStart(2,'0')}:00`;
+  const dayLabel = day => parseDay(day.slice(0,10)).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const timeLabel = slot => slot.slice(11,16);
+  const statusLabel = a => a.status === 'cancelled' ? 'Cita cancelada' : 'Cita confirmada';
+  function isAvailable(workshopId,slot){
+    if(!slot || !bookingDays().includes(slot.slice(0,10)) || ![9,11,12].some(h=>slotFor(slot.slice(0,10),h)===slot)) return false;
+    return !appointments.some(a=>a.status==='confirmed' && a.workshopId===workshopId && a.slot===slot);
+  }
+  function book(p){
+    const w=workshopById(p.workshopId);
+    if(!w || !w.services.includes(p.serviceId) || !isAvailable(w.id,p.slot)) return null;
+    const a=Object.freeze({reference:`TC-${String(appointments.length+1).padStart(4,'0')}`,workshopId:w.id,serviceId:p.serviceId,slot:p.slot,name:p.name.trim(),phone:p.phone.trim(),status:'confirmed',rescheduled:false});
+    appointments.push(a); return a;
+  }
+  function updateAppointment(expected,slot,cancel){
+    const index=appointments.indexOf(expected);
+    if(index<0 || expected.status!=='confirmed' || (!cancel && !isAvailable(expected.workshopId,slot))) return false;
+    appointments[index]=Object.freeze({...expected,...(cancel?{status:'cancelled'}:{slot,rescheduled:true})});
+    return true;
+  }
+  function icon(kind){
+    const paths={back:'<path d="M19 12H5m7-7-7 7 7 7"/>',busy:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 4 6 5m0-5-6 5"/>',current:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m3 6 3 3 5-6"/>'};
+    return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[kind]}</svg>`;
+  }
+  function button(label,action,primary=false,disabled=false,value=''){
+    return `<button type="button" class="${primary?'primary':'secondary'}" data-action="${action}" data-value="${escapeHtml(value)}"${disabled?' disabled':''}>${escapeHtml(label)}</button>`;
+  }
+  const actions = html => `<div class="actions">${html}</div>`;
+  const heading = title => `<h1 id="screen-title" tabindex="-1">${escapeHtml(title)}</h1>`;
+  const paragraph = text => `<p>${escapeHtml(text)}</p>`;
+  function summary(a,slot=a.slot){
+    const pairs=[['Taller',workshopById(a.workshopId).name],['Servicio',serviceById(a.serviceId).name],['Fecha',dayLabel(slot)],['Hora',timeLabel(slot)],['Nombre',a.name.trim()],['Teléfono',a.phone.trim()]];
+    return `<dl class="summary">${pairs.map(([label,value])=>`<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>`;
+  }
+  function slotPicker(p,workshopId,currentSlot=null){
+    const days=bookingDays();
+    if(!days.includes(p.day)){p.day=days[0];p.slot=null;}
+    if(p.slot && !isAvailable(workshopId,p.slot)) p.slot=null;
+    return `<div class="field"><label for="day">Día</label><select id="day" aria-label="Día de la cita">${days.map(d=>`<option value="${d}"${d===p.day?' selected':''}>${escapeHtml(dayLabel(d))}</option>`).join('')}</select></div>
+      <fieldset><legend>Horarios</legend>${[9,10,11,12].map(h=>{
+        const slot=slotFor(p.day,h),current=slot===currentSlot,available=isAvailable(workshopId,slot);
+        if(current || !available) return `<div class="choice unavailable">${icon(current?'current':'busy')}<span>${timeLabel(slot)} · ${current?'Tu hora actual':'Ocupada'}</span></div>`;
+        return `<label class="choice${p.slot===slot?' selected':''}" for="hour-${h}"><input type="radio" name="slot" id="hour-${h}" value="${slot}"${p.slot===slot?' checked':''}><span>${timeLabel(slot)} · Disponible</span></label>`;
+      }).join('')}</fieldset><p class="selected-text" id="slot-status">${p.slot?`Hora seleccionada: ${timeLabel(p.slot)}`:'Elige una hora disponible para continuar.'}</p>`;
+  }
+  function searchPage(p){
+    const results=workshops.filter(w=>!p.appliedZone || w.zone===p.appliedZone);
+    const location=p.appliedZone?`en ${p.appliedZone}`:'en todas las zonas';
+    const resultLabel=`${results.length} ${results.length===1?'taller':'talleres'} ${location}`;
+    return heading('Buscar taller en León')+paragraph(notice)+`<div class="field"><label for="zone">Zona</label><select id="zone"><option value="">Todas las zonas</option>${zones.map(z=>`<option${p.selectedZone===z?' selected':''}>${escapeHtml(z)}</option>`).join('')}</select></div>`+button('Buscar talleres','search',true)+`<h2 id="results-title">${escapeHtml(resultLabel)}</h2>`+
+      (results.length?'':paragraph(`No hay talleres en la zona ${p.appliedZone}. Elige otra zona y pulsa Buscar talleres.`))+
+      results.map(w=>`<section class="card"><h3>${escapeHtml(w.name)}</h3><div class="compact">${paragraph(`Zona: ${w.zone}`)}${paragraph(`Dirección ficticia: ${w.address}`)}</div>${actions(button(`Ver taller: ${w.name}`,'open-workshop',false,false,w.id))}</section>`).join('')+actions(button('Volver al inicio','back'));
+  }
+  function workshopPage(p){
+    const w=workshopById(p.workshopId),s=serviceById(p.serviceId);
+    return heading(w.name)+`<div class="compact">${paragraph(`Zona: ${w.zone}`)}${paragraph(`Dirección ficticia: ${w.address}`)}</div><p class="space">${notice}</p>`+
+      `<fieldset><legend><h2>Elige un servicio</h2></legend>${w.services.map(id=>{const s=serviceById(id);return `<label class="choice${p.serviceId===id?' selected':''}" for="${id}"><input id="${id}" type="radio" name="service" value="${id}"${p.serviceId===id?' checked':''}><span><strong>${s.name}</strong><small>${s.description}</small></span></label>`;}).join('')}</fieldset>`+
+      paragraph(s?`Servicio seleccionado: ${s.name}`:'Selecciona un servicio para continuar.')+actions(button('Continuar con este servicio','start-booking',true,!s)+button('Volver a los talleres','back'));
+  }
+  function contactPage(p){
+    const error=(field)=>p.errors?.[field]?`<span id="${field}-error" class="error">Error: ${p.errors[field]}</span>`:'';
+    const attributes=field=>`${p.errors?.[field]?' aria-invalid="true"':''} aria-describedby="${field==='phone'?'phone-help ':''}${p.errors?.[field]?`${field}-error`:''}"`;
+    return heading('Datos de contacto')+paragraph('Usa datos ficticios en esta demostración.')+
+      `<form id="contact-form" novalidate><div class="field"><label for="name">Nombre</label><input id="name" name="name" type="text" autocomplete="off" autocapitalize="words" value="${escapeHtml(p.name)}"${attributes('name')}>${error('name')}</div>
+      <div class="field"><label for="phone">Teléfono</label><input id="phone" name="phone" type="tel" autocomplete="off" value="${escapeHtml(p.phone)}"${attributes('phone')}><span id="phone-help" class="help">De 9 a 15 dígitos; puedes incluir el prefijo.</span>${error('phone')}</div>
+      <div class="actions"><button class="primary" type="submit">Revisar reserva</button>${button('Volver a los horarios','back')}</div></form>`;
+  }
+  function bookingPage(p){
+    if(p.reference){
+      const a=find(p.reference);
+      return heading(statusLabel(a))+paragraph(`Referencia: ${a.reference}`)+summary(a)+`<p class="space">La cita de demostración se guarda mientras la app esté abierta.</p>`+actions(button('Ir a Mis citas','open-list',true)+button('Volver al inicio','home'));
+    }
+    if(p.step==='contact') return contactPage(p);
+    if(p.step==='review') return heading('Revisa tu reserva')+summary(p)+actions(button('Confirmar reserva','confirm-booking',true)+button('Editar datos de contacto','back'));
+    return heading('Elige fecha y hora')+`<div class="compact">${paragraph(`Taller: ${workshopById(p.workshopId).name}`)}${paragraph(`Servicio: ${serviceById(p.serviceId).name}`)}</div>`+
+      (p.slotChanged?`<p class="notice">La hora elegida ya no está disponible. Elige otra franja.</p>`:'')+slotPicker(p,p.workshopId)+actions(button('Continuar a los datos de contacto','contact',true,!p.slot)+button('Volver a los servicios','back'));
+  }
+  function appointmentCard(a){
+    const cancelled=a.status==='cancelled';
+    return `<section class="card${cancelled?' cancelled':''}"><h3>${cancelled?icon('busy'):''}${statusLabel(a)}</h3>${a.rescheduled&&!cancelled?paragraph('Cita modificada'):''}${paragraph(`Referencia: ${a.reference}`)}${summary(a)}${actions(button(`Ver cita ${a.reference}`,'open-detail',false,false,a.reference))}</section>`;
+  }
+  function listPage(){
+    if(!appointments.length) return heading('Mis citas')+paragraph('Todavía no tienes citas.');
+    const ordered=appointments.slice().reverse(),confirmed=ordered.filter(a=>a.status==='confirmed'),cancelled=ordered.filter(a=>a.status==='cancelled');
+    return heading('Mis citas')+'<h2>Citas confirmadas</h2>'+(confirmed.length?confirmed.map(appointmentCard).join(''):paragraph('No tienes citas confirmadas.'))+
+      (cancelled.length?'<h2>Citas canceladas</h2>'+paragraph('Estas citas ya no están activas.')+cancelled.map(appointmentCard).join(''):'');
+  }
+  function detailPage(p){
+    const a=find(p.reference),titles={detail:'Detalle de la cita',schedule:'Cambiar fecha y hora',review:'Revisa el cambio',cancel:'¿Cancelar esta cita?'};
+    let html=heading(titles[p.view])+(p.message?`<p class="notice">${escapeHtml(p.message)}</p>`:'');
+    if(!a) return html+paragraph('No se encuentra esta cita.')+actions(button('Volver a Mis citas','list-back'));
+    html+=paragraph(`Referencia: ${a.reference}`)+paragraph(statusLabel(a))+(a.rescheduled?paragraph('Fecha y hora modificadas'):'')+summary(a);
+    if(p.view==='detail' && a.status==='confirmed') html+=actions(button('Cambiar fecha y hora','reschedule')+button('Cancelar cita','cancel'));
+    if(p.view==='schedule') html+=`<p class="space">Elige una nueva fecha y hora. La franja actual permanece reservada hasta confirmar el cambio.</p>`+slotPicker(p,a.workshopId,a.slot)+actions(button('Revisar cambio','review-change',false,!p.slot)+button('Mantener fecha y hora actuales','keep'));
+    if(p.view==='review') html+='<h2>Nueva fecha y hora</h2>'+summary(p.expected,p.slot)+actions(button('Confirmar cambio','confirm-change')+button('Volver a elegir horario','back'));
+    if(p.view==='cancel') html+=`<p class="space">Al confirmar se cancelará esta cita y su horario quedará disponible.</p>`+actions(button('No, mantener mi cita','keep')+button('Sí, cancelar cita','confirm-cancel'));
+    return html+actions(button('Volver a Mis citas','list-back'));
+  }
+  function announce(message){
+    const region=document.getElementById('announcement');region.textContent='';
+    requestAnimationFrame(()=>region.textContent=message);
+  }
+  function render(focusId=null,announcement=''){
+    const scroll=window.scrollY,p=page();
+    const renderers={home:()=>heading('¿Qué necesitas hacer?')+paragraph('Busca talleres, reserva una cita y gestiónala sin llamadas.')+paragraph(notice)+actions(button('Buscar taller','open-search',true)+button('Mis citas','open-list')),search:()=>searchPage(p),workshop:()=>workshopPage(p),booking:()=>bookingPage(p),list:listPage,detail:()=>detailPage(p)};
+    content.innerHTML=renderers[p.type]();
+    const backLabel=p.type==='search'?'Volver al inicio':p.type==='workshop'?'Volver a los talleres':'Volver';
+    const bar=document.getElementById('bar');bar.className=`bar${p.type==='home'?' home':''}`;
+    bar.innerHTML=(p.type==='home'?'':`<button class="back" type="button" data-action="back" aria-label="${backLabel}" title="${backLabel}">${icon('back')}</button>`)+`<span class="brand">${p.type==='list'?'Mis citas':'TallerClick'}</span>`;
+    document.title=`${document.getElementById('screen-title').textContent} · TallerClick`;
+    const target=document.getElementById(focusId||'screen-title');
+    if(target) target.focus({preventScroll:true});
+    window.scrollTo(0,focusId?scroll:0);
+    if(announcement) announce(announcement);
+  }
+  // Una entrada del historial representa la pila de pantallas nativas. Atrás también recorre los pasos internos.
+  let historyArmed=false;
+  function armHistory(){
+    if(!historyArmed && pages.length>1){history.pushState({tallerClick:true},'');historyArmed=true;}
+  }
+  function open(p){pages.push(p);armHistory();render();}
+  function back(){
+    const p=page();
+    if(p.type==='booking'&&!p.reference&&p.step!=='schedule') p.step=p.step==='review'?'contact':'schedule';
+    else if(p.type==='detail'&&p.view!=='detail') p.view=p.view==='review'?'schedule':'detail';
+    else if(pages.length>1) pages.pop();
+    render();
+  }
+  window.addEventListener('popstate',()=>{historyArmed=false;back();armHistory();});
+  function validateContact(p){
+    const errors={};
+    if(!p.name.trim()) errors.name='Escribe tu nombre.';
+    const phone=p.phone.trim(),compact=phone.replace(/[\s().-]/g,'');
+    if(!phone) errors.phone='Escribe tu número de teléfono.';
+    else if(!/^\+?[0-9]{9,15}$/.test(compact)) errors.phone='Introduce un teléfono de 9 a 15 dígitos.';
+    p.errors=errors;
+    if(Object.keys(errors).length){render(errors.name?'name':'phone',Object.values(errors).join(' '));return;}
+    p.step='review';render();
+  }
+  document.addEventListener('input',event=>{
+    if(page().type==='booking' && ['name','phone'].includes(event.target.id)) page()[event.target.id]=event.target.value;
+  });
+  document.addEventListener('change',event=>{
+    const p=page(),target=event.target;
+    if(target.id==='zone'){p.selectedZone=target.value;return;}
+    if(target.name==='service' && p.type==='workshop'){p.serviceId=target.value;render(target.id,`Servicio seleccionado: ${serviceById(p.serviceId).name}`);}
+    if(target.id==='day'){p.day=target.value;p.slot=null;render('day','Elige una hora disponible para continuar.');}
+    if(target.name==='slot'){p.slot=target.value;p.slotChanged=false;render(target.id,`Hora seleccionada: ${timeLabel(p.slot)}`);}
+  });
+  document.addEventListener('submit',event=>{if(event.target.id==='contact-form'){event.preventDefault();validateContact(page());}});
+  document.addEventListener('click',event=>{
+    const control=event.target.closest('button[data-action]');if(!control || control.disabled) return;
+    const p=page(),action=control.dataset.action,value=control.dataset.value;
+    switch(action){
+      case 'back':back();return;
+      case 'home':pages.splice(1);render();return;
+      case 'open-search':open({type:'search',selectedZone:'',appliedZone:''});return;
+      case 'search':p.appliedZone=p.selectedZone;render('zone',`${workshops.filter(w=>!p.appliedZone||w.zone===p.appliedZone).length} talleres ${p.appliedZone?`en ${p.appliedZone}`:'en todas las zonas'}`);return;
+      case 'open-workshop':open({type:'workshop',workshopId:value,serviceId:null});return;
+      case 'start-booking':if(!p.serviceId)return;open({type:'booking',workshopId:p.workshopId,serviceId:p.serviceId,step:'schedule',day:null,slot:null,name:'',phone:'',reference:null,errors:{}});return;
+      case 'contact':if(!p.slot)return;p.step='contact';render();return;
+      case 'confirm-booking':{
+        if(p.type!=='booking'||p.step!=='review'||p.reference||!p.slot)return;
+        const a=book(p);
+        if(a){p.reference=a.reference;p.step='confirmed';render(null,`Cita confirmada. Referencia: ${a.reference}`);}
+        else{p.day=null;p.slot=null;p.slotChanged=true;p.step='schedule';render(null,'La hora elegida ya no está disponible. Elige otra franja.');}
+        return;
+      }
+      case 'open-list':open({type:'list'});return;
+      case 'open-detail':open({type:'detail',reference:value,view:'detail',message:null,expected:null,day:null,slot:null});return;
+      case 'reschedule':case 'cancel':{
+        const a=find(p.reference);if(!a||a.status!=='confirmed')return;
+        p.expected=a;p.message=null;p.view=action==='cancel'?'cancel':'schedule';p.day=null;p.slot=null;render();return;
+      }
+      case 'review-change':if(!p.slot)return;p.view='review';render();return;
+      case 'keep':p.view='detail';render();return;
+      case 'list-back':pages.pop();render();return;
+      case 'confirm-change':case 'confirm-cancel':{
+        const cancel=action==='confirm-cancel';
+        if(p.type!=='detail'||!p.expected||p.view!==(cancel?'cancel':'review'))return;
+        const success=updateAppointment(p.expected,p.slot,cancel);
+        p.expected=null;p.view='detail';
+        p.message=success?(cancel?'Cita cancelada':'Cita modificada'):'No se pudo aplicar la operación. La cita o la disponibilidad han cambiado. Revisa los datos y vuelve a intentarlo.';
+        render(null,p.message);return;
+      }
+    }
+  });
+  render();
+  </script>
+</body>
+</html>

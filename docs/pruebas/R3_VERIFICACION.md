@@ -48,11 +48,11 @@ Capturas generadas por Flutter, no fotografías de un dispositivo. Las vistas la
 
 | Vista | Normal | Texto 200 % |
 | --- | --- | --- |
-| Detalle | [Normal](evidence/r3/detalle-1.0.png) | [200 %](evidence/r3/detalle-2.0.png) |
-| Horario | [Normal](evidence/r3/horario-1.0.png) | [200 %](evidence/r3/horario-2.0.png) |
-| Revisión | [Normal](evidence/r3/revision-1.0.png) | [200 %](evidence/r3/revision-2.0.png) |
-| Confirmación de cancelación | [Normal](evidence/r3/cancelar-1.0.png) | [200 %](evidence/r3/cancelar-2.0.png) |
-| Resultado en listado | [Normal](evidence/r3/resultado-1.0.png) | [200 %](evidence/r3/resultado-2.0.png) |
+| Detalle | [Normal](../evidence/r3/detalle-1.0.png) | [200 %](../evidence/r3/detalle-2.0.png) |
+| Horario | [Normal](../evidence/r3/horario-1.0.png) | [200 %](../evidence/r3/horario-2.0.png) |
+| Revisión | [Normal](../evidence/r3/revision-1.0.png) | [200 %](../evidence/r3/revision-2.0.png) |
+| Confirmación de cancelación | [Normal](../evidence/r3/cancelar-1.0.png) | [200 %](../evidence/r3/cancelar-2.0.png) |
+| Resultado en listado | [Normal](../evidence/r3/resultado-1.0.png) | [200 %](../evidence/r3/resultado-2.0.png) |
 
 Para regenerar con fuentes del SDK:
 

@@ -8,9 +8,9 @@ El volcado de Android señaló el campo de nombre vacío como `NAF=true` y no mo
 
 ## Revisión de capturas
 
-Se inspeccionaron las capturas normales y ampliadas disponibles de búsqueda, ficha y servicio, horarios, error, revisión, confirmación, consulta, cambio, cancelación y resultado. Los textos y controles visibles en las áreas inspeccionadas se distinguen; al 200 % algunos textos pasan a varias líneas y las vistas largas requieren desplazamiento. Las capturas recortadas en el borde muestran una posición del desplazamiento; no demuestran por sí solas que el resto sea accesible o que no haya cortes en todas las posiciones. Las capturas de widgets R1–R3 son anteriores a la nueva etiqueta de hora actual y al texto de ayuda del teléfono. Las dos [capturas del emulador](ANDROID_VERIFICACION.md) muestran el resultado cancelado normal y al 200 %.
+Se inspeccionaron las capturas normales y ampliadas disponibles de búsqueda, ficha y servicio, horarios, error, revisión, confirmación, consulta, cambio, cancelación y resultado. Los textos y controles visibles en las áreas inspeccionadas se distinguen; al 200 % algunos textos pasan a varias líneas y las vistas largas requieren desplazamiento. Las capturas recortadas en el borde muestran una posición del desplazamiento; no demuestran por sí solas que el resto sea accesible o que no haya cortes en todas las posiciones. Las capturas de widgets R1–R3 son anteriores a la nueva etiqueta de hora actual y al texto de ayuda del teléfono. Las dos [capturas del emulador](../pruebas/ANDROID_VERIFICACION.md) muestran el resultado cancelado normal y al 200 %.
 
-Las guías automáticas existentes comprueban contraste de texto, etiquetas y objetivos táctiles en los estados renderizados. Los pares de colores medidos se registran en [integración](HUGO_INTEGRACION_ACCESIBILIDAD.md); siguen sin cubrir todos los bordes, iconos, estados, combinaciones y simulaciones de visión cromática de la app Flutter.
+Las guías automáticas existentes comprueban contraste de texto, etiquetas y objetivos táctiles en los estados renderizados. Los pares de colores medidos se registran en [integración](../desarrollo/HUGO_INTEGRACION_ACCESIBILIDAD.md); siguen sin cubrir todos los bordes, iconos, estados, combinaciones y simulaciones de visión cromática de la app Flutter.
 
 ## Incidencias del Grupo E
 

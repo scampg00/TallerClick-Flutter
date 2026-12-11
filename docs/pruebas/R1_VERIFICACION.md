@@ -74,8 +74,8 @@ Capturas a 390 × 844 píxeles lógicos, escala de texto 1 y 2. Se revisaron vis
 
 | Vista | Texto normal | Texto al 200 % |
 | --- | --- | --- |
-| Búsqueda en Centro | [Captura normal](evidence/r1/search-normal.png) | [Captura ampliada](evidence/r1/search-200.png) |
-| Servicio seleccionado en Plaza | [Captura normal](evidence/r1/service-normal.png) | [Captura ampliada](evidence/r1/service-200.png) |
+| Búsqueda en Centro | [Captura normal](../evidence/r1/search-normal.png) | [Captura ampliada](../evidence/r1/search-200.png) |
+| Servicio seleccionado en Plaza | [Captura normal](../evidence/r1/service-normal.png) | [Captura ampliada](../evidence/r1/service-200.png) |
 
 ## Reproducción y trabajo pendiente
 

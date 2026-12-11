@@ -9,11 +9,11 @@ Se accionaron controles mediante `adb shell input` y se inspeccionó el árbol d
 1. Buscar taller → seleccionar Centro → Buscar talleres → Taller Demo Plaza → Revisión de batería → continuar.
 2. Elegir 09:00. Al intentar revisar el formulario vacío aparecieron mensajes distintos para nombre y teléfono; después se introdujeron Ana Demo y 600123456. El resumen mostró taller, servicio, fecha, hora y datos; se confirmó la cita TC-0001.
 3. Ir a Mis citas → ver TC-0001 → cambiar a 11:00 → revisar y confirmar. El resumen mostró primero 09:00 y después 11:00 manteniendo la referencia. Al cambiar, la franja de las 09:00 aparece como «Ocupada» mientras la hora actual figura en el resumen: revisar claridad con el equipo y TalkBack.
-4. Cancelar → «No, mantener mi cita» → cancelar de nuevo → confirmar. Se mostró «Cita cancelada», TC-0001 y 11:00. [Captura normal](evidence/android/cancelada-normal.png).
+4. Cancelar → «No, mantener mi cita» → cancelar de nuevo → confirmar. Se mostró «Cita cancelada», TC-0001 y 11:00. [Captura normal](../evidence/android/cancelada-normal.png).
 
 ## Escala del sistema 200 %
 
-Se ajustó `settings put system font_scale 2.0`, se reinició el proceso de demostración y se repitieron búsqueda por Centro, ficha, selección de servicio, reserva a las 09:00, consulta, cambio a las 11:00 y cancelación, alcanzando los botones mediante desplazamiento. Se mostró TC-0001 con la hora actualizada y estado cancelado. [Captura ampliada del resultado](evidence/android/cancelada-200.png). Se revisó visualmente esta captura; los demás pasos se inspeccionaron mediante el árbol de Android, por lo que no se afirma revisión visual exhaustiva ni ausencia de recortes en todas las vistas.
+Se ajustó `settings put system font_scale 2.0`, se reinició el proceso de demostración y se repitieron búsqueda por Centro, ficha, selección de servicio, reserva a las 09:00, consulta, cambio a las 11:00 y cancelación, alcanzando los botones mediante desplazamiento. Se mostró TC-0001 con la hora actualizada y estado cancelado. [Captura ampliada del resultado](../evidence/android/cancelada-200.png). Se revisó visualmente esta captura; los demás pasos se inspeccionaron mediante el árbol de Android, por lo que no se afirma revisión visual exhaustiva ni ausencia de recortes en todas las vistas.
 
 ## Límites y observaciones
 

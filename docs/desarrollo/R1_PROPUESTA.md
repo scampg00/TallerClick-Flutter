@@ -2,7 +2,7 @@
 
 Responsable: Santiago Campos García. Preparado el 2026-11-17.
 
-Estado: decisiones técnicas fijadas por delegación de Santiago y publicadas en la PR #1, fusionada el 2026-11-17. Santiago ha indicado continuar con el desarrollo. Búsqueda, ficha y selección de servicio implementadas y verificadas mediante pruebas de widgets; integración real con R2 y revisión de Hugo e Isaac pendientes. Consultar resultados y límites en [R1_VERIFICACION.md](R1_VERIFICACION.md). No acredita el cierre de tareas de `TASKS.md`.
+Estado: decisiones técnicas fijadas por delegación de Santiago y publicadas en la PR #1, fusionada el 2026-11-17. Santiago ha indicado continuar con el desarrollo. Búsqueda, ficha y selección de servicio implementadas y verificadas mediante pruebas de widgets; integración real con R2 y revisión de Hugo e Isaac pendientes. Consultar resultados y límites en [R1_VERIFICACION.md](../pruebas/R1_VERIFICACION.md). No acredita el cierre de tareas de `TASKS.md`.
 
 ## 1. Punto de partida y alcance
 
@@ -141,7 +141,7 @@ Las decisiones están publicadas en la PR #1, pero no se ha enviado un mensaje a
 
 ## 6. Comprobaciones reproducibles para la implementación
 
-Estos son los casos definidos antes de la implementación. Los resultados automatizados, las capturas y las comprobaciones manuales aún pendientes se distinguen en [R1_VERIFICACION.md](R1_VERIFICACION.md).
+Estos son los casos definidos antes de la implementación. Los resultados automatizados, las capturas y las comprobaciones manuales aún pendientes se distinguen en [R1_VERIFICACION.md](../pruebas/R1_VERIFICACION.md).
 
 | Caso | Pasos | Resultado esperado |
 | --- | --- | --- |
